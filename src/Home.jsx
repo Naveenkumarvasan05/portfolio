@@ -82,7 +82,7 @@ function Home() {
     <div className="w-full">
 
       {/* ══════════════════════════════════════
-          HERO SECTION
+          HERO SECTION naveen
       ══════════════════════════════════════ */}
       <section id="home" className="relative flex flex-col md:flex-row min-h-[calc(100vh-70px)] text-black overflow-hidden">
 
