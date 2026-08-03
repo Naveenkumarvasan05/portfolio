@@ -124,7 +124,7 @@ const projectsData = [
     icon: "fa-solid fa-laptop-code",
     gradient: "from-violet-600 via-purple-600 to-fuchsia-600",
     githubUrl: "https://github.com/Naveenkumarvasan05",
-    liveUrl: "#",
+    liveUrl: "https://naveen-snk05-portfolio.vercel.app/",
     description:
       "A responsive, state-of-the-art developer portfolio built with React, Tailwind CSS, and Framer Motion to showcase my enterprise internships, AI projects, and verified certifications.",
     tags: ["React", "Tailwind CSS", "Framer Motion", "EmailJS", "UI/UX"],
