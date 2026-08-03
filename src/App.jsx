@@ -6,6 +6,7 @@ import Skills from "./Skills";
 import Projects from "./Projects";
 import Contact from "./Contact";
 import Education from "./Education";
+import Experience from "./Experience";
 
 function App() {
   const router = createBrowserRouter([
@@ -15,6 +16,7 @@ function App() {
       children: [
         { path: "/", element: <Home /> },
         { path: "/about", element: <About /> },
+        { path: "/experience", element: <Experience /> },
         { path: "/education", element: <Education /> },
         { path: "/skills", element: <Skills /> },
         { path: "/projects", element: <Projects /> },

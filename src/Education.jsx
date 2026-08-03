@@ -41,6 +41,25 @@ const educationData = [
   },
 ];
 
+const certificationsData = [
+  {
+    id: "mern",
+    title: "MERN Stack Development",
+    issuer: "Professional Certificate",
+    icon: "fa-solid fa-layer-group",
+    link: "https://drive.google.com/file/d/1c72c37QtrzAzzR6eMrC-vEqZvPDWjITd/view?usp=drive_link",
+    color: "from-violet-600 to-purple-600",
+  },
+  {
+    id: "react",
+    title: "React Frontend Development",
+    issuer: "Professional Certificate",
+    icon: "fa-brands fa-react",
+    link: "https://drive.google.com/file/d/1RNR1b0F7qGAMRP8qBi1zbW2EK5YZPibu/view?usp=drive_link",
+    color: "from-purple-600 to-fuchsia-600",
+  },
+];
+
 function EducationCard({ data, index }) {
   return (
     <motion.div
@@ -105,7 +124,7 @@ function EducationCard({ data, index }) {
 
 function Education() {
   return (
-    <section className="min-h-screen purple-gradient-bg py-20 px-4 sm:px-6 lg:px-8">
+    <section className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           title="My Academic Journey"
@@ -117,6 +136,57 @@ function Education() {
           {educationData.map((item, i) => (
             <EducationCard key={item.id} data={item} index={i} />
           ))}
+        </div>
+
+        {/* Additional Certifications Section */}
+        <div className="mt-24">
+          <SectionHeading
+            title="Additional Certifications"
+            subtitle="Professional certifications demonstrating proficiency in modern web frameworks."
+          />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            {certificationsData.map((cert, index) => (
+              <motion.div
+                key={cert.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -5, boxShadow: "0 20px 35px rgba(168,85,247,0.18)" }}
+                className="bg-white rounded-2xl border border-purple-100 shadow-lg overflow-hidden hover:border-violet-300 transition-all duration-500 flex flex-col justify-between p-6 sm:p-7 group"
+              >
+                <div>
+                  <div className="flex items-center gap-4 mb-3">
+                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${cert.color} flex items-center justify-center shadow-md shrink-0 group-hover:scale-105 transition-transform duration-300`}>
+                      <i className={`${cert.icon} text-white text-xl`} />
+                    </div>
+                    <div>
+                      <span className="text-xs font-semibold text-violet-500 uppercase tracking-wider block mb-0.5">
+                        {cert.issuer}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 leading-tight">
+                        {cert.title}
+                      </h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-purple-50 flex items-center justify-between gap-3 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 bg-violet-50 text-violet-700 rounded-full border border-violet-200">
+                    <i className="fa-solid fa-award text-violet-500" /> Verified Skill
+                  </span>
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-md transition-all duration-300 hover:scale-105 active:scale-95"
+                  >
+                    <i className="fa-solid fa-arrow-up-right-from-square" /> View Certificate
+                  </a>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

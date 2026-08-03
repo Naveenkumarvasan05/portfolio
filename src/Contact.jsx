@@ -28,14 +28,14 @@ const socialLinks = [
     id: "contact-linkedin",
     icon: "fa-brands fa-linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/naveen-kumar-0b5413291",
+    href: "https://www.linkedin.com/in/snk05/",
     color: "hover:text-blue-600",
   },
   {
     id: "contact-email",
     icon: "fa-solid fa-envelope",
     label: "Email",
-    href: "mailto:naveenkumarvasan05@gmail.com",
+    href: "mailto:naveenkumarsnk56@gmail.com",
     color: "hover:text-violet-600",
   },
 ];
@@ -137,7 +137,7 @@ function Contact() {
   };
 
   return (
-    <section className="min-h-screen purple-gradient-bg py-20 px-4 sm:px-6 lg:px-8">
+    <section className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         <SectionHeading
           title="Get in Touch"
@@ -159,11 +159,18 @@ function Contact() {
               <h2 className="text-2xl font-bold text-gray-900 mb-3">
                 Let's work together 🚀
               </h2>
-              <p className="text-gray-600 leading-relaxed text-sm sm:text-base">
+              <p className="text-gray-600 leading-relaxed text-sm sm:text-base mb-5">
                 I'm currently open to internships, freelance projects, and full-time
                 opportunities. Whether you have a question or just want to connect —
                 feel free to reach out!
               </p>
+              <a
+                href="/Naveen_Kumar_Resume.pdf"
+                download="Naveen_Kumar_Resume.pdf"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-violet-100 border border-violet-200 text-violet-800 font-bold rounded-xl hover:bg-violet-200 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 text-sm shadow-sm w-max"
+              >
+                <i className="fa-solid fa-download" /> Download Resume
+              </a>
             </div>
 
             {/* Contact info cards */}
@@ -172,13 +179,13 @@ function Contact() {
                 {
                   icon: "fa-solid fa-envelope",
                   label: "Email",
-                  value: "naveenkumarvasan05@gmail.com",
-                  href: "mailto:naveenkumarvasan05@gmail.com",
+                  value: "naveenkumarsnk56@gmail.com",
+                  href: "mailto:naveenkumarsnk56@gmail.com",
                 },
                 {
                   icon: "fa-solid fa-location-dot",
                   label: "Location",
-                  value: "Tamil Nadu, India",
+                  value: "Madurai, Tamil Nadu, India",
                   href: null,
                 },
               ].map((info) => (

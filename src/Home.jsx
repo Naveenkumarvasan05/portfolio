@@ -1,6 +1,7 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import About from "./About";
+import Experience from "./Experience";
 import Education from "./Education";
 import Skills from "./Skills";
 import Projects from "./Projects";
@@ -17,8 +18,37 @@ const heroTextVariants = {
   }),
 };
 
+const TITLES = ["MERN Stack Developer", "Python Full Stack Developer", "AI Engineer"];
+
 function Home() {
+  const [titleIndex, setTitleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentTitle = TITLES[titleIndex];
+    const typingSpeed = isDeleting ? 50 : 100;
+
+    const handleTyping = () => {
+      if (!isDeleting && displayedText === currentTitle) {
+        setTimeout(() => setIsDeleting(true), 1500); // Wait before deleting
+      } else if (isDeleting && displayedText === "") {
+        setIsDeleting(false);
+        setTitleIndex((prev) => (prev + 1) % TITLES.length);
+      } else {
+        const nextText = isDeleting 
+          ? currentTitle.substring(0, displayedText.length - 1)
+          : currentTitle.substring(0, displayedText.length + 1);
+        setDisplayedText(nextText);
+      }
+    };
+
+    const timer = setTimeout(handleTyping, typingSpeed);
+    return () => clearTimeout(timer);
+  }, [displayedText, isDeleting, titleIndex]);
+
   const aboutRef     = useRef(null);
+  const experienceRef = useRef(null);
   const educationRef = useRef(null);
   const skillsRef    = useRef(null);
   const projectRef   = useRef(null);
@@ -41,6 +71,7 @@ function Home() {
 
   const quickLinks = [
     { label: "About Me",   ref: aboutRef },
+    { label: "Experience", ref: experienceRef },
     { label: "Education",  ref: educationRef },
     { label: "Skills",     ref: skillsRef },
     { label: "Projects",   ref: projectRef },
@@ -53,17 +84,9 @@ function Home() {
       {/* ══════════════════════════════════════
           HERO SECTION
       ══════════════════════════════════════ */}
-      <section className="relative flex flex-col md:flex-row min-h-[calc(100vh-70px)] text-black overflow-hidden">
+      <section id="home" className="relative flex flex-col md:flex-row min-h-[calc(100vh-70px)] text-black overflow-hidden">
 
-        {/* Background image — bg-scroll on mobile avoids iOS bg-fixed bug */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat md:bg-fixed"
-          style={{ backgroundImage: `url(${bgImage})` }}
-        />
 
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-white/85 via-white/70 to-white/50" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white/60" />
 
         {/* ── LEFT: Text Content ── */}
         <div className="relative z-10 flex flex-col justify-center px-6 sm:px-10 md:px-16 lg:px-24 w-full md:w-1/2 pt-16 pb-10 md:py-0">
@@ -74,10 +97,13 @@ function Home() {
             variants={heroTextVariants}
             initial="hidden"
             animate="visible"
-            className="inline-flex items-center gap-2 bg-violet-100/80 border border-violet-200 rounded-full px-4 py-1.5 text-violet-700 text-sm font-semibold mb-6 w-fit"
+            className="inline-flex items-center gap-2 bg-violet-100/80 border border-violet-200 rounded-full px-4 py-1.5 text-violet-700 text-sm font-semibold mb-6 w-fit h-[36px]"
           >
-            <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
-            Full Stack Developer
+            <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse shrink-0" />
+            <span className="whitespace-nowrap">
+              {displayedText}
+              <span className="animate-blink border-r-2 border-violet-700 ml-0.5"></span>
+            </span>
           </motion.div>
 
           {/* Name */}
@@ -97,14 +123,13 @@ function Home() {
 
           {/* Tagline */}
           <motion.p
-            custom={0.3}
+            custom={0.35}
             variants={heroTextVariants}
             initial="hidden"
             animate="visible"
-            className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed max-w-md mb-8"
+            className="text-base sm:text-lg text-gray-700 font-medium leading-relaxed max-w-lg mb-8"
           >
-            Hi, I'm Naveen — a developer who loves crafting visually stunning,
-            modern, and user-friendly web experiences. Welcome to my portfolio.
+            Crafting scalable web platforms and intelligent AI-powered experiences with logic, creativity, and modern frameworks. Welcome to my portfolio!
           </motion.p>
 
           {/* Social Icons */}
@@ -117,8 +142,8 @@ function Home() {
           >
             {[
               { icon: "fa-brands fa-github",   href: "https://github.com/Naveenkumarvasan05", label: "GitHub" },
-              { icon: "fa-brands fa-linkedin", href: "https://www.linkedin.com/in/naveen-kumar-0b5413291", label: "LinkedIn" },
-              { icon: "fa-solid fa-envelope",  href: "mailto:naveenkumarvasan05@gmail.com", label: "Email" },
+              { icon: "fa-brands fa-linkedin", href: "https://www.linkedin.com/in/snk05/", label: "LinkedIn" },
+              { icon: "fa-solid fa-envelope",  href: "mailto:naveenkumarsnk56@gmail.com", label: "Email" },
             ].map((s) => (
               <a
                 key={s.label}
@@ -156,24 +181,48 @@ function Home() {
           </motion.div>
         </div>
 
-        {/* ── RIGHT: Quick Nav Links ── */}
-        <div className="relative z-10 flex flex-col justify-center items-start md:items-end w-full md:w-1/2 px-6 sm:px-10 md:pr-16 lg:pr-24 pb-16 md:py-0 gap-4">
-          {quickLinks.map(({ label, ref }, i) => (
-            <motion.button
-              key={label}
-              onClick={() => scrollToSection(ref)}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="group flex items-center gap-3 text-left"
-            >
-              <span className="text-base sm:text-lg font-bold text-gray-800 group-hover:text-violet-700 transition-colors duration-300 tracking-wide">
-                {label}
-              </span>
-              <span className="h-[2px] w-10 bg-gray-300 group-hover:w-16 group-hover:bg-violet-500 transition-all duration-400 rounded-full" />
-              <i className="fa-solid fa-arrow-right text-gray-400 group-hover:text-violet-500 group-hover:translate-x-1 transition-all duration-300 text-sm" />
-            </motion.button>
-          ))}
+        {/* ── RIGHT: Glassmorphism Card (Image & Links) ── */}
+        <div className="relative z-10 flex justify-center items-center md:justify-end w-full md:w-1/2 px-6 sm:px-10 md:pr-16 lg:pr-24 pb-16 md:py-0">
+          
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-sm flex flex-col items-center bg-white/40 backdrop-blur-md border border-white/60 rounded-[2.5rem] p-8 sm:p-10 shadow-2xl shadow-violet-200/50 relative overflow-hidden"
+          >
+            {/* Subtle card glow */}
+            <div className="absolute -top-20 -right-20 w-40 h-40 bg-fuchsia-300/30 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-violet-300/30 rounded-full blur-3xl pointer-events-none" />
+
+            {/* Profile Image */}
+            <div className="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-2 bg-gradient-to-tr from-violet-200 to-fuchsia-100 shadow-lg mb-8 z-10">
+              <div className="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-inner">
+                <img src={bgImage} alt="Naveen Kumar" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
+              </div>
+            </div>
+
+            {/* Quick Links inside Card */}
+            <div className="flex flex-col gap-3 w-full z-10">
+              <p className="text-xs font-extrabold text-gray-400 tracking-widest uppercase mb-1 text-center">Quick Explore</p>
+              {quickLinks.map(({ label, ref }, i) => (
+                <motion.button
+                  key={label}
+                  onClick={() => scrollToSection(ref)}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
+                  className="group flex items-center justify-between w-full py-2.5 px-4 rounded-xl hover:bg-white/60 transition-colors"
+                >
+                  <span className="text-sm font-bold text-gray-700 group-hover:text-violet-700 transition-colors">
+                    {label}
+                  </span>
+                  <div className="w-8 h-8 rounded-full bg-white/60 shadow-sm flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition-all duration-300">
+                    <i className="fa-solid fa-arrow-right text-gray-400 group-hover:text-white text-xs transition-colors" />
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
         {/* Scroll indicator */}
@@ -197,19 +246,22 @@ function Home() {
       {/* ══════════════════════════════════════
           CONTENT SECTIONS (scroll reveal)
       ══════════════════════════════════════ */}
-      <div ref={aboutRef} className="reveal">
+      <div id="about" ref={aboutRef} className="reveal">
         <About />
       </div>
-      <div ref={educationRef} className="reveal">
+      <div id="experience" ref={experienceRef} className="reveal">
+        <Experience />
+      </div>
+      <div id="education" ref={educationRef} className="reveal">
         <Education />
       </div>
-      <div ref={skillsRef} className="reveal">
+      <div id="skills" ref={skillsRef} className="reveal">
         <Skills />
       </div>
-      <div ref={projectRef} className="reveal">
+      <div id="projects" ref={projectRef} className="reveal">
         <Projects />
       </div>
-      <div ref={contactRef} className="reveal">
+      <div id="contact" ref={contactRef} className="reveal">
         <Contact />
       </div>
     </div>

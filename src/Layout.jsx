@@ -8,7 +8,7 @@ function Layout() {
   const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-[#faf8ff]">
+    <div className="min-h-screen purple-gradient-bg">
       <Navbar />
       <AnimatePresence mode="wait">
         <motion.main

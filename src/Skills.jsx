@@ -15,7 +15,6 @@ import sql       from "./assets/sql.png";
 import git       from "./assets/git.png";
 import github    from "./assets/github.png";
 import vscode    from "./assets/vscode.jpeg";
-import chatgpt   from "./assets/ChatGPT.png";
 
 /* ══════════════════════════════════════════════════════
    Skill Data
@@ -31,10 +30,11 @@ const frontendSkills = [
 
 const backendSkills = [
   { img: nodeJs,  label: "Node.js" },
+  { img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg", label: "Express.js" },
   { img: mongodb, label: "MongoDB" },
-  { img: sql,     label: "SQL" },
+  { img: sql,     label: "MySQL" },
   // Devicon-based entries (no local img)
-  { devicon: "devicon-python-plain colored",   label: "Python" },
+  { img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg",   label: "Django" },
   { devicon: "devicon-firebase-plain colored", label: "Firebase" },
 ];
 
@@ -42,13 +42,14 @@ const programmingLanguages = [
   { devicon: "devicon-c-plain colored",        label: "C" },
   { devicon: "devicon-cplusplus-plain colored", label: "C++" },
   { devicon: "devicon-python-plain colored",   label: "Python" },
+  { devicon: "devicon-java-plain colored",     label: "Java (Basic)" },
 ];
 
 const toolsAndDev = [
   { img: git,    label: "Git" },
   { img: github, label: "GitHub" },
   { img: vscode, label: "VS Code" },
-  { img: chatgpt,label: "ChatGPT" },
+  { img: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg", label: "Google Cloud" },
 ];
 
 /* ── Shared card animation variants ── */
@@ -121,7 +122,7 @@ function SkillBlock({ title, skills, delay = 0 }) {
 ══════════════════════════════════════════════════════ */
 function Skills() {
   return (
-    <section className="min-h-screen purple-gradient-bg py-20 px-4 sm:px-6 lg:px-8">
+    <section className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <SectionHeading
           title="What I Work With"

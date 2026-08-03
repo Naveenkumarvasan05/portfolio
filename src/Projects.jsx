@@ -7,74 +7,135 @@ import SectionHeading from "./components/SectionHeading";
 ══════════════════════════════════════════════════ */
 const projectsData = [
   {
-    id: "gamehub",
-    title: "GameHub Mini Arcade",
-    category: "Mini Game Website",
-    icon: "fa-solid fa-gamepad",
+    id: "aarohi-bridals",
+    title: "Aarohi Bridals",
+    category: "eCommerce Website",
+    icon: "fa-solid fa-cart-shopping",
     gradient: "from-violet-600 to-purple-700",
-    githubUrl: "#",
-    liveUrl: null,
+    githubUrl: null,
+    liveUrl: "https://aarohibridals.in/",
     description:
-      "A dynamic and interactive gaming website built with HTML, CSS, and JavaScript. Developed as a Pre-Final Year Mini Project, it features four fun mini-games playable solo or against the computer.",
-    tags: ["HTML", "CSS", "JavaScript", "Bootstrap 5", "PHP", "MySQL"],
+      "An eCommerce bridal website developed and maintained during my internship at AD Soft Technologies, focusing on product management, database integration, and responsive user interface development.",
+    tags: ["React", "Node.js", "MongoDB", "eCommerce", "UI/UX"],
     details: {
       summary:
-        "A fully interactive frontend arcade with clean UI, smooth JavaScript logic and engaging gameplay.",
+        "Full-stack eCommerce platform for bridal wear with secure database integration.",
       highlights: [
-        "Tic-Tac-Toe — win detection + responsive UI",
-        "Rock-Paper-Scissors — fast CPU logic",
-        "Snake Game — speed, scoring, grid movement",
-        "Number Guessing — interactive logic",
-        "Realtime Database Highscore System",
-        "PHP Backend + MySQL via XAMPP",
-        "Bootstrap 5 for UI enhancement",
+        "Product catalog management and display",
+        "Secure database integration for orders and users",
+        "Fully responsive user interface",
+        "Optimized for performance and user experience",
       ],
     },
   },
   {
-    id: "resume-builder",
-    title: "Smart Resume Builder",
-    category: "Web Application",
-    icon: "fa-solid fa-file-lines",
-    gradient: "from-purple-600 to-fuchsia-600",
-    githubUrl: "https://github.com/Naveenkumarvasan05/Resume-Builder",
-    liveUrl: null,
+    id: "stumpmic-ai",
+    title: "Stumpmic.ai Platform",
+    category: "Enterprise Application",
+    icon: "fa-solid fa-file-invoice-dollar",
+    gradient: "from-blue-600 to-indigo-700",
+    githubUrl: null,
+    liveUrl: "https://stumpmic.ai/",
     description:
-      "A web app built with HTML, CSS, and JavaScript to create professional, ATS-friendly resumes. Users can edit pre-designed templates in real-time and download polished resumes instantly.",
-    tags: ["HTML", "CSS", "JavaScript", "ATS-Friendly", "PDF Export"],
+      "An AI-powered enterprise application developed during my internship at StumpmicAI. I focused on building critical backend and frontend features, including automated monthly invoice generation and a real-time subscription billing page.",
+    tags: ["React", "FastAPI", "Firebase", "Automation", "Billing"],
     details: {
       summary:
-        "Real-time resume editor with instant PDF download and clean template designs.",
+        "Full-stack development for an AI enterprise platform, streamlining billing and invoice processes.",
       highlights: [
-        "Editable content using contenteditable fields",
-        "Real-time preview of changes",
-        "Download resumes as PDF or printable format",
-        "ATS-friendly layout for job applications",
-        "Responsive design for mobile and desktop",
+        "Developed an automated monthly invoice generation system",
+        "Built a real-time billing page for subscription management",
+        "Authored comprehensive test cases and conducted rigorous testing to ensure platform stability",
+        "Integrated scalable database solutions using Firebase Firestore",
+        "Collaborated with cross-functional teams to deliver bug fixes and features",
+      ],
+    },
+  },
+  {
+    id: "handfreez",
+    title: "AI HCI System – HandFreez",
+    category: "Final Year Project",
+    icon: "fa-solid fa-hand-sparkles",
+    gradient: "from-purple-600 to-fuchsia-600",
+    githubUrl: "https://github.com/Rajesh-kanna24/HandFreez_Website",
+    liveUrl: "https://handfreez-website-ai-hci-system.onrender.com/",
+    description:
+      "An AI-powered gesture recognition system developed to enable hands-free computer interaction using computer vision and machine learning techniques.",
+    tags: ["Python", "Computer Vision", "Machine Learning", "AI", "HCI"],
+    details: {
+      summary:
+        "Real-time hand gesture recognition system replacing traditional mouse and keyboard inputs.",
+      highlights: [
+        "Developed AI-powered gesture recognition for hands-free control",
+        "Utilized Computer Vision and Machine Learning algorithms",
+        "Implemented real-time gesture detection",
+        "Automation features to enhance accessibility and UX",
+      ],
+    },
+  },
+  {
+    id: "resume-optimizer",
+    title: "AI Resume Optimizer",
+    category: "Mini Project",
+    icon: "fa-solid fa-file-signature",
+    gradient: "from-fuchsia-600 to-pink-600",
+    githubUrl: "https://github.com/Naveenkumarvasan05/AI-Powerd-CV-optimizer",
+    liveUrl: null,
+    description:
+      "An AI-powered resume optimization tool built using the Gemini API to improve ATS scores and enhance resume content based on specific job descriptions.",
+    tags: ["Python", "Gemini API", "AI", "NLP", "ATS"],
+    details: {
+      summary:
+        "Smart resume analyzer that aligns user resumes with job descriptions to maximize ATS scores.",
+      highlights: [
+        "Integrated Gemini API for intelligent content enhancement",
+        "Job description alignment analysis",
+        "Automated ATS score improvement suggestions",
+        "Intelligent recommendation features for better structuring",
+      ],
+    },
+  },
+  {
+    id: "rag-assistant",
+    title: "Mini Workspace Assistant with RAG",
+    category: "Mini Project",
+    icon: "fa-solid fa-robot",
+    gradient: "from-pink-600 to-rose-600",
+    githubUrl: "https://github.com/Naveen2504-snk/Workspaceassistant_with_rag",
+    liveUrl: null,
+    description:
+      "An AI-powered document question-answering assistant integrating RAG architecture with FastAPI and FAISS for semantic search and LLM-based contextual response generation.",
+    tags: ["Python", "FastAPI", "FAISS", "RAG", "Groq", "LLM"],
+    details: {
+      summary:
+        "Advanced question-answering workspace assistant using Retrieval-Augmented Generation.",
+      highlights: [
+        "Integrated RAG architecture with FastAPI and FAISS",
+        "Built an AI-powered document QA assistant",
+        "Implemented vector embeddings for semantic search",
+        "LLM-based contextual response generation using Groq",
       ],
     },
   },
   {
     id: "portfolio",
     title: "Personal Portfolio",
-    category: "Portfolio Website",
+    category: "Modern Web Showcase",
     icon: "fa-solid fa-laptop-code",
-    gradient: "from-fuchsia-600 to-pink-600",
-    githubUrl: "#",
-    liveUrl: null,
+    gradient: "from-violet-600 via-purple-600 to-fuchsia-600",
+    githubUrl: "https://github.com/Naveenkumarvasan05",
+    liveUrl: "#",
     description:
-      "A responsive portfolio website built with React, Tailwind CSS, and Framer Motion to showcase my projects and skills. Features smooth animations, a mobile hamburger navbar, and a clean violet/purple design system.",
-    tags: ["React", "Tailwind CSS", "Framer Motion", "Vite", "EmailJS"],
+      "A responsive, state-of-the-art developer portfolio built with React, Tailwind CSS, and Framer Motion to showcase my enterprise internships, AI projects, and verified certifications.",
+    tags: ["React", "Tailwind CSS", "Framer Motion", "EmailJS", "UI/UX"],
     details: {
       summary:
-        "Modern portfolio showcasing projects, skills, and education with stunning animations.",
+        "An interactive, highly polished web experience featuring smooth scroll-spy navigation, vibrant micro-animations, and verified document integrations.",
       highlights: [
-        "Built with React 19 + Tailwind CSS v4",
-        "Framer Motion scroll-reveal & entrance animations",
-        "Fully responsive — mobile, tablet, desktop",
-        "Mobile hamburger navbar with smooth transitions",
-        "EmailJS contact form with validation",
-        "Programming Languages & Backend skills sections",
+        "Crafted with engaging entrance and hover micro-animations via Framer Motion",
+        "Interactive EmailJS contact form with real-time validation and feedback",
+        "Seamless Google Drive integration for viewing verified credentials and downloadable resume",
+        "Optimized architecture with modern design tokens and blazing fast performance",
       ],
     },
   },
@@ -124,20 +185,15 @@ function ProjectCard({ project, index }) {
 
           {/* Action buttons */}
           <div className="flex items-center gap-2 shrink-0">
-            {project.githubUrl && project.githubUrl !== "#" ? (
+            {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${project.title} GitHub`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-900 hover:bg-gray-700 text-white text-sm font-semibold rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-md"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-semibold rounded-xl transition-all duration-300"
               >
                 <i className="fa-brands fa-github" /> GitHub
               </a>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 px-4 py-2 bg-gray-100 text-gray-400 text-sm font-semibold rounded-xl cursor-not-allowed">
-                <i className="fa-brands fa-github" /> Coming Soon
-              </span>
             )}
             {project.liveUrl && (
               <a
@@ -146,7 +202,7 @@ function ProjectCard({ project, index }) {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white text-sm font-semibold rounded-xl transition-all duration-300 hover:scale-105 active:scale-95 shadow-md"
               >
-                <i className="fa-solid fa-arrow-up-right-from-square" /> Live
+                <i className="fa-solid fa-arrow-up-right-from-square" /> Visit
               </a>
             )}
           </div>
@@ -226,7 +282,7 @@ function ProjectCard({ project, index }) {
 ══════════════════════════════════════════════════ */
 function Projects() {
   return (
-    <section className="min-h-screen purple-gradient-bg py-20 px-4 sm:px-6 lg:px-8">
+    <section className="min-h-screen py-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         <SectionHeading
           title="My Projects"
